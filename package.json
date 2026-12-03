@@ -1,0 +1,24 @@
+{
+  "name": "utility-lib-testing",
+  "version": "1.0.0",
+  "description": "Unit tests for a provided JavaScript utility library with GitHub Actions and Coveralls",
+  "scripts": {
+    "test": "vitest run --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IcmTim/utility-lib-testing.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/IcmTim/utility-lib-testing/issues"
+  },
+  "homepage": "https://github.com/IcmTim/utility-lib-testing#readme",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "vitest": "^5.1.2"
+  }
+}

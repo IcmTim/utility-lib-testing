@@ -1,0 +1,29 @@
+# CI pipeline: on every push, install Node.js and dependencies,
+# run the unit tests with coverage and send the report to Coveralls.
+name: Tests
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests with coverage
+        run: npm test
+
+      - name: Upload coverage to Coveralls
+        # Upload coverage even if the test step failed
+        if: always()
+        uses: coverallsapp/github-action@v2
